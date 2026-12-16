@@ -12,9 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: course-query-independent-status-page
@@ -24,38 +22,36 @@ jobs:
   probe-and-publish:
     if: >-
       github.event.repository.private == false &&
-      (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main')
+      (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main') &&
+      (github.event_name != 'push' || github.actor != 'github-actions[bot]')
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout status-site revision
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           ref: ${{ github.sha }}
-          persist-credentials: false
+          persist-credentials: true
 
       - name: Set up Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'
 
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
-
       - name: Probe public website and update sanitized status history
         env:
           STATUS_TARGET_URL: ${{ vars.STATUS_TARGET_URL || 'https://wkcc.cc.cd' }}
           STATUS_HISTORY_URL: https://xiaofeixiang007.github.io/course-query-status/status.json
-        run: node scripts/status-probe.cjs
-
-      - name: Upload independent status site
-        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
-        with:
-          path: status-page
-
-      - name: Publish independent status site
-        id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        run: |
+          set -Eeuo pipefail
+          mkdir -p docs
+          cp -R status-page/. docs/
+          node scripts/status-probe.cjs
+          cp status-page/status.json docs/status.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs
+          if ! git diff --cached --quiet; then
+            git commit -m 'chore: update public status snapshot'
+            git push origin HEAD
+          fi

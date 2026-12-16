@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f6f8">
+  <meta name="description" content="网课查课站点的公开服务状态与最近可用性记录。">
+  <title>服务状态 · 网课查课</title>
+  <link rel="stylesheet" href="status.css">
+  <script defer src="status.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="page-head">
+      <p class="eyebrow">独立站点状态页</p>
+      <h1>网课查课服务状态</h1>
+      <p class="intro">状态由外部定时探测生成，生产主站无法访问时仍可查看最近一次结果。业务接口返回未就绪时可能是计划维护，也可能是故障。</p>
+    </header>
+
+    <section id="overall" class="overall is-unknown" aria-live="polite">
+      <span class="overall-dot" aria-hidden="true"></span>
+      <div>
+        <h2 id="overall-title">正在读取状态</h2>
+        <p id="overall-description">等待外部探测结果…</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="components-title">
+      <div class="section-head">
+        <h2 id="components-title">服务检查</h2>
+        <p id="updated-at">最近探测：--</p>
+      </div>
+      <div id="components" class="components"></div>
+    </section>
+
+    <section class="section" aria-labelledby="history-title">
+      <div class="section-head">
+        <h2 id="history-title">最近可用性</h2>
+        <p>每 5 分钟一次，展示最近 6 小时</p>
+      </div>
+      <div id="timeline" class="timeline" role="img" aria-label="最近 6 小时探测结果"></div>
+      <p id="history-summary" class="history-summary">暂无探测记录</p>
+    </section>
+
+    <section class="section" aria-labelledby="incidents-title">
+      <div class="section-head"><h2 id="incidents-title">近期事件</h2></div>
+      <div id="incidents" class="incidents"></div>
+    </section>
+
+    <footer>
+      <span>状态数据不包含用户、订单或服务器内部诊断信息。</span>
+      <a href="https://wkcc.cc.cd/">返回主站</a>
+    </footer>
+  </main>
+</body>
+</html>

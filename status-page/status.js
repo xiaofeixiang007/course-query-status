@@ -76,11 +76,11 @@
     var observed = snapshot.updatedAt || last && last.at;
     var stale = !observed || Date.now() - new Date(observed).getTime() > 15 * 60 * 1000;
     var status = snapshot.status || 'unknown';
-    var titles = { operational: '服务正常', degraded: '检测到异常', outage: '业务暂未就绪', unknown: '等待首次检测' };
+    var titles = { operational: '服务正常', degraded: '检测到异常', outage: '检测到服务中断', unknown: '等待首次检测' };
     var descriptions = {
       operational: '网站首页、业务就绪接口和静态资源最近均可访问。',
       degraded: '最近一次探测发现异常；连续失败达到阈值后会记录为服务中断。',
-      outage: '业务就绪接口连续探测未通过，可能是计划维护或故障；恢复后连续两次成功才会关闭事件。',
+      outage: '首页、业务就绪接口或静态资源的探测连续未通过，可能是计划维护或故障；恢复后连续两次成功才会关闭事件。',
       unknown: '尚未收到有效探测结果。',
     };
     overall.className = 'overall is-' + (stale ? 'stale' : status);
