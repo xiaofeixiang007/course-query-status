@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "updatedAt": null,
+  "status": "unknown",
+  "consecutiveFailures": 0,
+  "consecutiveSuccesses": 0,
+  "activeIncidentId": null,
+  "current": null,
+  "checks": [],
+  "incidents": []
+}
