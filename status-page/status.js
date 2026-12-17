@@ -13,10 +13,15 @@
   var timeline = document.getElementById('timeline');
   var historySummary = document.getElementById('history-summary');
   var incidentsRoot = document.getElementById('incidents');
+  var timeFormatter = new Intl.DateTimeFormat('zh-CN', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+    timeZone: 'Asia/Shanghai',
+  });
 
   function timeText(value) {
     var date = new Date(value);
-    return Number.isNaN(date.getTime()) ? '--' : new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+    return Number.isNaN(date.getTime()) ? '--' : timeFormatter.format(date) + '（北京时间）';
   }
   function node(tag, cls, text) {
     var el = document.createElement(tag);
