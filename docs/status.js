@@ -13,6 +13,7 @@
   var timeline = document.getElementById('timeline');
   var historySummary = document.getElementById('history-summary');
   var incidentsRoot = document.getElementById('incidents');
+  var STALE_AFTER_MS = 45 * 60 * 1000;
   var timeFormatter = new Intl.DateTimeFormat('zh-CN', {
     dateStyle: 'medium',
     timeStyle: 'short',
@@ -79,7 +80,7 @@
   function render(snapshot) {
     var last = snapshot.current;
     var observed = snapshot.updatedAt || last && last.at;
-    var stale = !observed || Date.now() - new Date(observed).getTime() > 15 * 60 * 1000;
+    var stale = !observed || Date.now() - new Date(observed).getTime() > STALE_AFTER_MS;
     var status = snapshot.status || 'unknown';
     var titles = { operational: '服务正常', degraded: '检测到异常', outage: '检测到服务中断', unknown: '等待首次检测' };
     var descriptions = {
