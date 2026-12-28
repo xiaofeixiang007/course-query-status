@@ -1,28 +1,28 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T15:20:01.254Z",
+  "updatedAt": "2026-12-28T16:20:01.732Z",
   "status": "operational",
   "consecutiveFailures": 0,
-  "consecutiveSuccesses": 94,
+  "consecutiveSuccesses": 95,
   "activeIncidentId": null,
   "current": {
-    "at": "2026-12-28T15:20:01.254Z",
+    "at": "2026-12-28T16:20:01.732Z",
     "ok": true,
     "components": {
       "homepage": {
         "ok": true,
         "statusCode": 200,
-        "latencyMs": 265
+        "latencyMs": 368
       },
       "businessApi": {
         "ok": true,
         "statusCode": 200,
-        "latencyMs": 114
+        "latencyMs": 274
       },
       "staticAssets": {
         "ok": true,
         "statusCode": 200,
-        "latencyMs": 148
+        "latencyMs": 362
       }
     }
   },
@@ -5799,6 +5799,27 @@
           "ok": true,
           "statusCode": 200,
           "latencyMs": 148
+        }
+      }
+    },
+    {
+      "at": "2026-12-28T16:20:01.732Z",
+      "ok": true,
+      "components": {
+        "homepage": {
+          "ok": true,
+          "statusCode": 200,
+          "latencyMs": 368
+        },
+        "businessApi": {
+          "ok": true,
+          "statusCode": 200,
+          "latencyMs": 274
+        },
+        "staticAssets": {
+          "ok": true,
+          "statusCode": 200,
+          "latencyMs": 362
         }
       }
     }
